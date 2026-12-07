@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="719" viewBox="0 0 1200 719" role="img" aria-labelledby="title subtitle">
+<title id="title">从匹配到结算的状态切换</title><desc id="subtitle">拍卖大亨主页可打开角色选择，确定后返回主页。匹配成功并全员准备后进入个人线索购买，直至结算返回。</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#245e99"/></marker>
+  <marker id="dash" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#845109"/></marker>
+</defs>
+<style>
+  text {font-family:"Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#18304a}
+  .title {font-size:30px;font-weight:700}
+  .sub {font-size:15px;fill:#486279}
+  .small {font-size:14px;fill:#486279}
+  .label {font-size:21px;font-weight:700}
+  .tag {font-size:13px;font-weight:700;fill:#245e99}
+  .tag.green {fill:#155b4c}
+  .tag.gold {fill:#845109}
+  .card {fill:#ffffff;stroke:#a9bdd0;stroke-width:1.3}
+  .card.green {fill:#f0f8f5;stroke:#97bfb2}
+  .card.gold {fill:#fff8ea;stroke:#d7bc83}
+  .arrow,.plain,.dash {fill:none;stroke:#245e99;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .arrow {marker-end:url(#arrow)}
+  .dash {stroke:#845109;stroke-dasharray:6 5;marker-end:url(#dash)}
+  .note {fill:#edf3f9;stroke:#d6e2ef;stroke-width:1}
+</style>
+<rect width="1200" height="719" fill="#f7fafc"/>
+<text x="45" y="54" text-anchor="start" class="title">从匹配到结算的状态切换</text>
+<text x="45" y="81" text-anchor="start" class="sub">玩家点击「匹配」和「准备」。识别到第 1 回合的购买画面后，开始记录新一局。</text>
+<path class="arrow" d="M275 169 H327"/>
+<path class="arrow" d="M565 169 H617"/>
+<path class="arrow" d="M855 169 H907"/>
+<path class="arrow" d="M1030 219 V303"/>
+<path class="arrow" d="M450 312 V264 H1000 V305"/>
+<text x="725" y="254" text-anchor="middle" class="small">下一回合的购买卡出现</text>
+<path class="arrow" d="M915 362 H861"/>
+<path class="arrow" d="M625 362 H571"/>
+<path class="arrow" d="M335 362 H281"/>
+<path class="dash" d="M1030 412 V464 H199 V417"/>
+<path class="plain" d="M740 412 V463"/>
+<text x="606" y="451" text-anchor="middle" class="small">提前竞拍或跳过中间画面</text>
+<path class="arrow" d="M160 412 V518"/>
+<path class="arrow" d="M275 574 H327"/>
+<path class="arrow" d="M565 574 H617"/>
+<path class="arrow" d="M160 624 V658 H740 V630"/>
+<text x="450" y="650" text-anchor="middle" class="small">结算后可直接返回主页</text>
+<g><rect x="45" y="119" width="230" height="100" rx="12" class="card blue"/><text x="61" y="143" text-anchor="start" class="tag blue">00</text><text x="61" y="170" text-anchor="start" class="label">拍卖大亨主页</text><text x="61" y="195" text-anchor="start" class="small">选场次和角色，点击「匹配」</text></g>
+<g><rect x="335" y="119" width="230" height="100" rx="12" class="card blue"/><text x="351" y="143" text-anchor="start" class="tag blue">01</text><text x="351" y="170" text-anchor="start" class="label">匹配中</text><text x="351" y="195" text-anchor="start" class="small">等待「匹配成功」弹窗</text></g>
+<g><rect x="625" y="119" width="230" height="100" rx="12" class="card blue"/><text x="641" y="143" text-anchor="start" class="tag blue">02</text><text x="641" y="170" text-anchor="start" class="label">匹配成功</text><text x="641" y="195" text-anchor="start" class="small">核对场次，点击「准备」</text></g>
+<g><rect x="915" y="119" width="230" height="100" rx="12" class="card green"/><text x="931" y="143" text-anchor="start" class="tag green">03</text><text x="931" y="170" text-anchor="start" class="label">等待开局</text><text x="931" y="195" text-anchor="start" class="small">全员准备后进入对局</text></g>
+<g><rect x="915" y="312" width="230" height="100" rx="12" class="card blue"/><text x="931" y="336" text-anchor="start" class="tag blue">04</text><text x="931" y="363" text-anchor="start" class="label">个人线索购买</text><text x="931" y="388" text-anchor="start" class="small">读候选卡、费用、已购次数</text></g>
+<g><rect x="625" y="312" width="230" height="100" rx="12" class="card blue"/><text x="641" y="336" text-anchor="start" class="tag blue">05</text><text x="641" y="363" text-anchor="start" class="label">公共线索公示</text><text x="641" y="388" text-anchor="start" class="small">记录免费公开的线索</text></g>
+<g><rect x="335" y="312" width="230" height="100" rx="12" class="card blue"/><text x="351" y="336" text-anchor="start" class="tag blue">06</text><text x="351" y="363" text-anchor="start" class="label">珍贵线索拍卖</text><text x="351" y="388" text-anchor="start" class="small">给出候选卡与最高接受价</text></g>
+<g><rect x="45" y="312" width="230" height="100" rx="12" class="card gold"/><text x="61" y="336" text-anchor="start" class="tag gold">07</text><text x="61" y="363" text-anchor="start" class="label">最终拍卖</text><text x="61" y="388" text-anchor="start" class="small">按最新榜单给出出价上限</text></g>
+<g><rect x="45" y="524" width="230" height="100" rx="12" class="card green"/><text x="61" y="548" text-anchor="start" class="tag green">08</text><text x="61" y="575" text-anchor="start" class="label">结算</text><text x="61" y="600" text-anchor="start" class="small">核对箱值、花费、个人收益</text></g>
+<g><rect x="335" y="524" width="230" height="100" rx="12" class="card green"/><text x="351" y="548" text-anchor="start" class="tag green">09</text><text x="351" y="575" text-anchor="start" class="label">藏品带出</text><text x="351" y="600" text-anchor="start" class="small">仅在出现选择画面时进入</text></g>
+<g><rect x="625" y="524" width="230" height="100" rx="12" class="card blue"/><text x="641" y="548" text-anchor="start" class="tag blue">10</text><text x="641" y="575" text-anchor="start" class="label">返回主页</text><text x="641" y="600" text-anchor="start" class="small">再次匹配，确认新局后重置</text></g>
+<rect x="45" y="679" rx="8" width="1100" height="31" class="note"/>
+<text x="58" y="700" text-anchor="start" class="small">选角时点击主页右下头像，在弹窗内下滑、选中角色并点「确定」，返回主页后核对头像。</text>
+</svg>

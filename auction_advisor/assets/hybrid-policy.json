@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "model_type": "hybrid_ridge_shade_v1",
+  "generated_at": "2026-12-07T15:04:06+00:00",
+  "feature_scale": 1000000.0,
+  "feature_names": [
+    "bias",
+    "ind_low",
+    "ind_avg",
+    "ref_low",
+    "ref_high",
+    "ind_spread",
+    "ref_spread",
+    "ind_avg_x_reveal",
+    "ind_avg_x_early"
+  ],
+  "risk_reserve_trained": 50000,
+  "default": {
+    "sample_count": 241,
+    "alpha": 2.0,
+    "beta": 0.95,
+    "weights": [
+      2.605416,
+      0.502676,
+      0.191683,
+      0.065349,
+      0.067606,
+      -0.310993,
+      0.002257,
+      0.221141,
+      0.112653
+    ]
+  },
+  "venues": {
+    "富豪场": {
+      "sample_count": 148,
+      "alpha": 2.0,
+      "beta": 0.9,
+      "weights": [
+        3.735177,
+        0.611281,
+        0.458882,
+        -0.02293,
+        0.010505,
+        -0.1524,
+        0.033435,
+        -0.640798,
+        0.153194
+      ],
+      "loocv": {
+        "matches": 148,
+        "avg_net": 387479.0,
+        "total_net": 57346897,
+        "win_rate": 0.3581,
+        "trap_rate": 0.5094,
+        "max_drawdown": 4673200
+      },
+      "adaptive_beta": {
+        "exact_low_tight": 0.72,
+        "exact_low_wide": 0.74,
+        "exact_mid_tight": 0.73,
+        "exact_mid_wide": 0.74,
+        "exact_high_tight": 0.72,
+        "exact_high_wide": 0.74,
+        "est_low_tight": 0.72,
+        "est_low_wide": 0.73,
+        "est_mid_tight": 0.72,
+        "est_mid_wide": 0.74,
+        "est_high_tight": 0.72,
+        "est_high_wide": 0.74
+      },
+      "clue_policy": {
+        "buy": {
+          "LOW": 1,
+          "MID": 1,
+          "HIGH": 1
+        },
+        "auction": {
+          "LOW": 1,
+          "MID": 1,
+          "HIGH": 1
+        }
+      },
+      "clue_rl": {
+        "buy_min_score_early": 3.87,
+        "buy_min_score_late": 2.1,
+        "buy_max_price_per_score": 6300,
+        "auction_min_score_early": 3.48,
+        "auction_min_score_late": 7.47,
+        "auction_mult_2x_score": 7.23,
+        "auction_mult_4x_score": 12.25,
+        "auction_max_price_per_score": 7700,
+        "cat_gain_weight": 2.98,
+        "info_saturation_penalty": 0.4
+      },
+      "final_rl": {
+        "start_bid_sec": 8,
+        "bait_enabled": false,
+        "bait_max_ratio": 0.81,
+        "bait_min_remaining_bids": 4,
+        "bait_aggression_ratio": 0.73,
+        "snipe_sec": 2,
+        "snipe_margin_ratio": 0.27,
+        "snipe_jump_steps": 1,
+        "late_guard_ratio": 0.97
+      }
+    },
+    "新贵场": {
+      "sample_count": 85,
+      "alpha": 2.0,
+      "beta": 0.72,
+      "weights": [
+        2.255563,
+        0.12272,
+        0.066235,
+        0.12272,
+        0.066235,
+        -0.056485,
+        -0.056485,
+        0.210336,
+        0.060883
+      ],
+      "loocv": {
+        "matches": 85,
+        "avg_net": 141769.5,
+        "total_net": 12050410,
+        "win_rate": 0.2,
+        "trap_rate": 0.3529,
+        "max_drawdown": 1368663
+      },
+      "adaptive_beta": {
+        "exact_low_tight": 0.73,
+        "exact_low_wide": 0.75,
+        "exact_mid_tight": 0.74,
+        "exact_mid_wide": 0.75,
+        "exact_high_tight": 0.74,
+        "exact_high_wide": 0.75,
+        "est_low_tight": 0.73,
+        "est_low_wide": 0.75,
+        "est_mid_tight": 0.73,
+        "est_mid_wide": 0.75,
+        "est_high_tight": 0.74,
+        "est_high_wide": 0.75
+      },
+      "clue_policy": {
+        "buy": {
+          "LOW": 1,
+          "MID": 1,
+          "HIGH": 1
+        },
+        "auction": {
+          "LOW": 1,
+          "MID": 1,
+          "HIGH": 1
+        }
+      },
+      "clue_rl": {
+        "buy_min_score_early": 1.0,
+        "buy_min_score_late": 5.81,
+        "buy_max_price_per_score": 4000,
+        "auction_min_score_early": 6.94,
+        "auction_min_score_late": 6.75,
+        "auction_mult_2x_score": 8.33,
+        "auction_mult_4x_score": 14.01,
+        "auction_max_price_per_score": 6300,
+        "cat_gain_weight": 1.16,
+        "info_saturation_penalty": 0.72
+      },
+      "final_rl": {
+        "start_bid_sec": 8,
+        "bait_enabled": true,
+        "bait_max_ratio": 0.77,
+        "bait_min_remaining_bids": 4,
+        "bait_aggression_ratio": 0.62,
+        "snipe_sec": 3,
+        "snipe_margin_ratio": 0.42,
+        "snipe_jump_steps": 2,
+        "late_guard_ratio": 0.96
+      }
+    },
+    "大众场": {
+      "sample_count": 8,
+      "alpha": 2.0,
+      "beta": 0.95,
+      "weights": [
+        0.319793,
+        0.001862,
+        0.001194,
+        0.001862,
+        0.001194,
+        -0.000668,
+        -0.000668,
+        0.0,
+        -0.010835
+      ],
+      "loocv": {
+        "matches": 8,
+        "avg_net": 3001.5,
+        "total_net": 24012,
+        "win_rate": 0.25,
+        "trap_rate": 0.5,
+        "max_drawdown": 184225
+      },
+      "adaptive_beta": {
+        "exact_low_tight": 0.64,
+        "exact_low_wide": 0.6,
+        "exact_mid_tight": 0.63,
+        "exact_mid_wide": 0.59,
+        "exact_high_tight": 0.62,
+        "exact_high_wide": 0.58,
+        "est_low_tight": 0.64,
+        "est_low_wide": 0.6,
+        "est_mid_tight": 0.63,
+        "est_mid_wide": 0.59,
+        "est_high_tight": 0.62,
+        "est_high_wide": 0.58
+      },
+      "clue_policy": {
+        "buy": {
+          "LOW": 1,
+          "MID": 1,
+          "HIGH": 1
+        },
+        "auction": {
+          "LOW": 1,
+          "MID": 1,
+          "HIGH": 1
+        }
+      },
+      "clue_rl": {
+        "buy_min_score_early": 1.79,
+        "buy_min_score_late": 1.58,
+        "buy_max_price_per_score": 2300,
+        "auction_min_score_early": 2.59,
+        "auction_min_score_late": 6.73,
+        "auction_mult_2x_score": 5.97,
+        "auction_mult_4x_score": 11.54,
+        "auction_max_price_per_score": 2300,
+        "cat_gain_weight": 2.69,
+        "info_saturation_penalty": 0.18
+      },
+      "final_rl": {
+        "start_bid_sec": 3,
+        "bait_enabled": true,
+        "bait_max_ratio": 0.76,
+        "bait_min_remaining_bids": 4,
+        "bait_aggression_ratio": 0.75,
+        "snipe_sec": 1,
+        "snipe_margin_ratio": 0.15,
+        "snipe_jump_steps": 0,
+        "late_guard_ratio": 0.99
+      }
+    }
+  }
+}

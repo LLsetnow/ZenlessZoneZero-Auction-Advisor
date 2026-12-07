@@ -1,0 +1,1023 @@
+{
+  "schema_version": 1,
+  "total_items": 50,
+  "counts_by_category": {
+    "ocr_conflict": 1,
+    "price_uncertain": 49
+  },
+  "items": [
+    {
+      "category": "ocr_conflict",
+      "match_dir": "20261204-114308-c8c81552ff924ca380cbceee83de6c32",
+      "match_id": "c8c81552ff924ca380cbceee83de6c32",
+      "venue": "大众场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variants_seen": {
+        "reveal_random_items_outline_quality_category__count_2": 9,
+        "reveal_random_items_outline__count_6": 1
+      },
+      "raw_texts": [
+        "索：随机显示6件藏品的轮廓。",
+        "随机显示2件藏品的轮廓、品质和品类",
+        "随机显示2件藏品的轮廓、品质和品类。"
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-114308-c8c81552ff924ca380cbceee83de6c32\\0104.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-072838-844215e18e324f63b6fceb36d332c018",
+      "match_id": "844215e18e324f63b6fceb36d332c018",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_random_items_quality__count_5",
+      "observed_next_bids": [
+        5200
+      ],
+      "observed_leading_bids": [
+        2600
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-072838-844215e18e324f63b6fceb36d332c018\\0082.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-080350-804ef1fa379a45fab3a8bb796d33a5b1",
+      "match_id": "804ef1fa379a45fab3a8bb796d33a5b1",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "stat_rank_total_cells__rank_S",
+      "observed_next_bids": [
+        5200,
+        7800,
+        10400,
+        13000
+      ],
+      "observed_leading_bids": [
+        2600,
+        5200,
+        7800,
+        10400
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-080350-804ef1fa379a45fab3a8bb796d33a5b1\\0070.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-081422-9e98556ee3504ac7b3a4ee91a3fe7240",
+      "match_id": "9e98556ee3504ac7b3a4ee91a3fe7240",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "stat_rank_count__rank_A",
+      "observed_next_bids": [
+        4400
+      ],
+      "observed_leading_bids": [
+        2200
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-081422-9e98556ee3504ac7b3a4ee91a3fe7240\\0055.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-083145-4cee804215bc47bfbbf72671c2d671a0",
+      "match_id": "4cee804215bc47bfbbf72671c2d671a0",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_random_items_category__count_6",
+      "observed_next_bids": [
+        4400,
+        6600,
+        8800,
+        11000,
+        13200,
+        15400,
+        17600,
+        19800,
+        22000
+      ],
+      "observed_leading_bids": [
+        2200,
+        4400,
+        6600,
+        8800,
+        11000,
+        13200,
+        15400,
+        17600,
+        19800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-083145-4cee804215bc47bfbbf72671c2d671a0\\0058.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-084032-e36a40dff21942099acd8d9f911ec83b",
+      "match_id": "e36a40dff21942099acd8d9f911ec83b",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_category_outline__cat_jewelry",
+      "observed_next_bids": [
+        4400
+      ],
+      "observed_leading_bids": [
+        2200
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-084032-e36a40dff21942099acd8d9f911ec83b\\0074.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-084806-77cc295816c34a708e9c818a40af3553",
+      "match_id": "77cc295816c34a708e9c818a40af3553",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_random_items_quality_category__count_5",
+      "observed_next_bids": [
+        5200,
+        7800
+      ],
+      "observed_leading_bids": [
+        2600,
+        5200
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-084806-77cc295816c34a708e9c818a40af3553\\0085.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-085027-4ec4b1c4a59a40f99beaaf49a3d08929",
+      "match_id": "4ec4b1c4a59a40f99beaaf49a3d08929",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_random_items_outline__count_5",
+      "observed_next_bids": [
+        5200
+      ],
+      "observed_leading_bids": [
+        2600
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-085027-4ec4b1c4a59a40f99beaaf49a3d08929\\0129.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-085850-1d03156972784ad990782d5c5d6709ce",
+      "match_id": "1d03156972784ad990782d5c5d6709ce",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_random_items_quality_outline__count_4",
+      "observed_next_bids": [
+        5200
+      ],
+      "observed_leading_bids": [
+        2600
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-085850-1d03156972784ad990782d5c5d6709ce\\0108.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-090150-fb713d26116e4119b107916a692a98ff",
+      "match_id": "fb713d26116e4119b107916a692a98ff",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "stat_rank_count__rank_S",
+      "observed_next_bids": [
+        5200
+      ],
+      "observed_leading_bids": [
+        2600
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-090150-fb713d26116e4119b107916a692a98ff\\0058.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-090150-fb713d26116e4119b107916a692a98ff",
+      "match_id": "fb713d26116e4119b107916a692a98ff",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_highest_value_item_quality_outline__count_1",
+      "observed_next_bids": [
+        5200,
+        7800,
+        10400,
+        13000,
+        15600,
+        18200,
+        23400
+      ],
+      "observed_leading_bids": [
+        2600,
+        5200,
+        7800,
+        10400,
+        13000,
+        15600,
+        20800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-090150-fb713d26116e4119b107916a692a98ff\\0120.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-090150-fb713d26116e4119b107916a692a98ff",
+      "match_id": "fb713d26116e4119b107916a692a98ff",
+      "venue": "新贵场",
+      "round": 3,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_highest_quality_item_outline__count_1",
+      "observed_next_bids": [
+        4400,
+        6600
+      ],
+      "observed_leading_bids": [
+        2200,
+        4400
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-090150-fb713d26116e4119b107916a692a98ff\\0204.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-090150-fb713d26116e4119b107916a692a98ff",
+      "match_id": "fb713d26116e4119b107916a692a98ff",
+      "venue": "新贵场",
+      "round": 4,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "stat_category_avg_per_item__cat_media",
+      "observed_next_bids": [
+        4400,
+        6600
+      ],
+      "observed_leading_bids": [
+        2200,
+        4400
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-090150-fb713d26116e4119b107916a692a98ff\\0328.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-104520-eac268057cb442059b61b25ce38f2a29",
+      "match_id": "eac268057cb442059b61b25ce38f2a29",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "reveal_highest_quality_item_full_info__count_1",
+      "observed_next_bids": [
+        6000,
+        9000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "observed_leading_bids": [
+        3000,
+        6000,
+        9000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-104520-eac268057cb442059b61b25ce38f2a29\\0069.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-110628-299f4ac235e640be8c921ce5c212cc1a",
+      "match_id": "299f4ac235e640be8c921ce5c212cc1a",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "stat_category_avg_per_item__cat_jewelry",
+      "observed_next_bids": [
+        4400
+      ],
+      "observed_leading_bids": [
+        2200
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-110628-299f4ac235e640be8c921ce5c212cc1a\\0152.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-110628-299f4ac235e640be8c921ce5c212cc1a",
+      "match_id": "299f4ac235e640be8c921ce5c212cc1a",
+      "venue": "新贵场",
+      "round": 4,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "stat_rank_total_cells__rank_S",
+      "observed_next_bids": [
+        5200,
+        7800,
+        10400,
+        15600
+      ],
+      "observed_leading_bids": [
+        2600,
+        5200,
+        7800,
+        13000
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-110628-299f4ac235e640be8c921ce5c212cc1a\\0332.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-112901-26a01f86224d496d9afdc2902c7b0291",
+      "match_id": "26a01f86224d496d9afdc2902c7b0291",
+      "venue": "大众场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "stat_all_highest_quality__default",
+      "observed_next_bids": [
+        1200,
+        1800,
+        2400
+      ],
+      "observed_leading_bids": [
+        600,
+        1200,
+        1800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-112901-26a01f86224d496d9afdc2902c7b0291\\0043.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-112901-26a01f86224d496d9afdc2902c7b0291",
+      "match_id": "26a01f86224d496d9afdc2902c7b0291",
+      "venue": "大众场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "stat_rank_count__rank_A",
+      "observed_next_bids": [
+        1600
+      ],
+      "observed_leading_bids": [
+        800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-112901-26a01f86224d496d9afdc2902c7b0291\\0043.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-113802-4f3f7479e3794d41a995e068e3a7ba2d",
+      "match_id": "4f3f7479e3794d41a995e068e3a7ba2d",
+      "venue": "大众场",
+      "round": 3,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_random_items_outline_category__count_6",
+      "observed_next_bids": [
+        2000
+      ],
+      "observed_leading_bids": [
+        1000
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-113802-4f3f7479e3794d41a995e068e3a7ba2d\\0149.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-114308-c8c81552ff924ca380cbceee83de6c32",
+      "match_id": "c8c81552ff924ca380cbceee83de6c32",
+      "venue": "大众场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_highest_quality_item_outline__count_1",
+      "observed_next_bids": [
+        1600
+      ],
+      "observed_leading_bids": [
+        800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-114308-c8c81552ff924ca380cbceee83de6c32\\0051.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-114308-c8c81552ff924ca380cbceee83de6c32",
+      "match_id": "c8c81552ff924ca380cbceee83de6c32",
+      "venue": "大众场",
+      "round": 3,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "reveal_random_items_category__count_6",
+      "observed_next_bids": [
+        1600
+      ],
+      "observed_leading_bids": [
+        800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-114308-c8c81552ff924ca380cbceee83de6c32\\0158.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-114921-c064a8dfc6f643a9b207258afd5552d2",
+      "match_id": "c064a8dfc6f643a9b207258afd5552d2",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "stat_all_highest_quality__default",
+      "observed_next_bids": [
+        2800
+      ],
+      "observed_leading_bids": [
+        1400
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-114921-c064a8dfc6f643a9b207258afd5552d2\\0073.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261204-115211-2ac1edb8809c427b8ca5b294ab826580",
+      "match_id": "2ac1edb8809c427b8ca5b294ab826580",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "stat_rank_count__rank_B",
+      "observed_next_bids": [
+        3600
+      ],
+      "observed_leading_bids": [
+        1800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261204-115211-2ac1edb8809c427b8ca5b294ab826580\\0164.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-051025-34183201ed804501b099a027f4461297",
+      "match_id": "34183201ed804501b099a027f4461297",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "reveal_category_outline__cat_collectible",
+      "observed_next_bids": [
+        5200
+      ],
+      "observed_leading_bids": [
+        2600
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-051025-34183201ed804501b099a027f4461297\\0109.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-051025-34183201ed804501b099a027f4461297",
+      "match_id": "34183201ed804501b099a027f4461297",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_random_categories_quality__category_count_1",
+      "observed_next_bids": [
+        3600,
+        5400,
+        7200,
+        9000,
+        10800
+      ],
+      "observed_leading_bids": [
+        1800,
+        3600,
+        5400,
+        7200,
+        9000
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-051025-34183201ed804501b099a027f4461297\\0109.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-051941-809f99e27b924ecba2692f0e13ab680b",
+      "match_id": "809f99e27b924ecba2692f0e13ab680b",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_category_outline__cat_jewelry",
+      "observed_next_bids": [
+        4400,
+        6600
+      ],
+      "observed_leading_bids": [
+        2200,
+        4400
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-051941-809f99e27b924ecba2692f0e13ab680b\\0102.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-055201-d3a4636118744d1ea29921b3f574bd41",
+      "match_id": "d3a4636118744d1ea29921b3f574bd41",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "stat_rank_count__rank_B",
+      "observed_next_bids": [
+        3600
+      ],
+      "observed_leading_bids": [
+        1800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-055201-d3a4636118744d1ea29921b3f574bd41\\0019.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-060722-64a64c11fe1144fe9a52f47eb84aeed0",
+      "match_id": "64a64c11fe1144fe9a52f47eb84aeed0",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "reveal_random_items_category__count_1",
+      "observed_next_bids": [
+        2000
+      ],
+      "observed_leading_bids": [
+        1000
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-060722-64a64c11fe1144fe9a52f47eb84aeed0\\0039.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-060722-64a64c11fe1144fe9a52f47eb84aeed0",
+      "match_id": "64a64c11fe1144fe9a52f47eb84aeed0",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_random_categories_quality__category_count_1",
+      "observed_next_bids": [
+        3600,
+        5400
+      ],
+      "observed_leading_bids": [
+        1800,
+        3600
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-060722-64a64c11fe1144fe9a52f47eb84aeed0\\0039.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-061029-91c907120e1c4f76a7e655e07f2e0dc4",
+      "match_id": "91c907120e1c4f76a7e655e07f2e0dc4",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_random_items_outline__count_1",
+      "observed_next_bids": [
+        2000,
+        3000
+      ],
+      "observed_leading_bids": [
+        1000,
+        2000
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-061029-91c907120e1c4f76a7e655e07f2e0dc4\\0039.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-061422-7eef55ec288d4906af07c150ccfd1798",
+      "match_id": "7eef55ec288d4906af07c150ccfd1798",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "reveal_max_cells_item_outline__count_1",
+      "observed_next_bids": [
+        2800
+      ],
+      "observed_leading_bids": [
+        1400
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-061422-7eef55ec288d4906af07c150ccfd1798\\0043.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-061422-7eef55ec288d4906af07c150ccfd1798",
+      "match_id": "7eef55ec288d4906af07c150ccfd1798",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_max_cells_item_quality__count_1",
+      "observed_next_bids": [
+        3600
+      ],
+      "observed_leading_bids": [
+        1800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-061422-7eef55ec288d4906af07c150ccfd1798\\0072.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-061422-7eef55ec288d4906af07c150ccfd1798",
+      "match_id": "7eef55ec288d4906af07c150ccfd1798",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_category_outline__cat_media",
+      "observed_next_bids": [
+        5400
+      ],
+      "observed_leading_bids": [
+        3600
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-061422-7eef55ec288d4906af07c150ccfd1798\\0072.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-062112-cb175f9c5e6e4be98dbe86e256da98c2",
+      "match_id": "cb175f9c5e6e4be98dbe86e256da98c2",
+      "venue": "新贵场",
+      "round": 4,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "reveal_max_cells_item_quality_outline__count_1",
+      "observed_next_bids": [
+        3600,
+        5400
+      ],
+      "observed_leading_bids": [
+        1800,
+        3600
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-062112-cb175f9c5e6e4be98dbe86e256da98c2\\0186.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-063404-5eb2146266b44156a28f79fa0b8bd884",
+      "match_id": "5eb2146266b44156a28f79fa0b8bd884",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "reveal_random_items_quality_outline__count_2",
+      "observed_next_bids": [
+        4400
+      ],
+      "observed_leading_bids": [
+        2200
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-063404-5eb2146266b44156a28f79fa0b8bd884\\0031.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-063404-5eb2146266b44156a28f79fa0b8bd884",
+      "match_id": "5eb2146266b44156a28f79fa0b8bd884",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_random_items_category__count_1",
+      "observed_next_bids": [
+        2000
+      ],
+      "observed_leading_bids": [
+        1000
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-063404-5eb2146266b44156a28f79fa0b8bd884\\0031.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-063404-5eb2146266b44156a28f79fa0b8bd884",
+      "match_id": "5eb2146266b44156a28f79fa0b8bd884",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "stat_category_avg_per_item__cat_jewelry",
+      "observed_next_bids": [
+        4400,
+        6600
+      ],
+      "observed_leading_bids": [
+        2200,
+        4400
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-063404-5eb2146266b44156a28f79fa0b8bd884\\0045.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-063404-5eb2146266b44156a28f79fa0b8bd884",
+      "match_id": "5eb2146266b44156a28f79fa0b8bd884",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_random_items_outline_category__count_1",
+      "observed_next_bids": [
+        2800
+      ],
+      "observed_leading_bids": [
+        1400
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-063404-5eb2146266b44156a28f79fa0b8bd884\\0045.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-063812-5c98f8fec0f6413a8262caf93499f96f",
+      "match_id": "5c98f8fec0f6413a8262caf93499f96f",
+      "venue": "新贵场",
+      "round": 4,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_max_cells_item_full_info__count_1",
+      "observed_next_bids": [
+        4400
+      ],
+      "observed_leading_bids": [
+        2200
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-063812-5c98f8fec0f6413a8262caf93499f96f\\0186.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-063812-5c98f8fec0f6413a8262caf93499f96f",
+      "match_id": "5c98f8fec0f6413a8262caf93499f96f",
+      "venue": "新贵场",
+      "round": 4,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "stat_category_total_value__cat_apparel",
+      "observed_next_bids": [
+        5200,
+        7800,
+        10400
+      ],
+      "observed_leading_bids": [
+        2600,
+        5200,
+        7800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-063812-5c98f8fec0f6413a8262caf93499f96f\\0186.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-064246-603bdeab489945c096c3ff0dc515af33",
+      "match_id": "603bdeab489945c096c3ff0dc515af33",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_rank_outline__rank_A",
+      "observed_next_bids": [
+        4400,
+        6600,
+        8800
+      ],
+      "observed_leading_bids": [
+        2200,
+        4400,
+        6600
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-064246-603bdeab489945c096c3ff0dc515af33\\0037.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-064246-603bdeab489945c096c3ff0dc515af33",
+      "match_id": "603bdeab489945c096c3ff0dc515af33",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "stat_all_highest_quality__default",
+      "observed_next_bids": [
+        2800,
+        4200,
+        5600,
+        9800,
+        12600,
+        14000,
+        15400
+      ],
+      "observed_leading_bids": [
+        1400,
+        2800,
+        4200,
+        8400,
+        11200,
+        12600,
+        14000
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-064246-603bdeab489945c096c3ff0dc515af33\\0089.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-070440-ad38c488e0e04139a7cf52bdbf24a270",
+      "match_id": "ad38c488e0e04139a7cf52bdbf24a270",
+      "venue": "新贵场",
+      "round": 2,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_rank_outline__rank_S",
+      "observed_next_bids": [
+        5200,
+        7800,
+        10400,
+        13000,
+        15600,
+        18200,
+        20800
+      ],
+      "observed_leading_bids": [
+        2600,
+        5200,
+        7800,
+        10400,
+        13000,
+        15600,
+        18200
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-070440-ad38c488e0e04139a7cf52bdbf24a270\\0079.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-071337-3da996b9dc6646d7ab759dff93deb81b",
+      "match_id": "3da996b9dc6646d7ab759dff93deb81b",
+      "venue": "新贵场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "stat_category_total_value__cat_jewelry",
+      "observed_next_bids": [
+        5200,
+        7800
+      ],
+      "observed_leading_bids": [
+        2600,
+        5200
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-071337-3da996b9dc6646d7ab759dff93deb81b\\0043.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-074321-517bab0225f449cc84f629dfb5d92558",
+      "match_id": "517bab0225f449cc84f629dfb5d92558",
+      "venue": "新贵场",
+      "round": 4,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_category_outline__cat_apparel",
+      "observed_next_bids": [
+        3600
+      ],
+      "observed_leading_bids": [
+        1800
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-074321-517bab0225f449cc84f629dfb5d92558\\0250.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-074321-517bab0225f449cc84f629dfb5d92558",
+      "match_id": "517bab0225f449cc84f629dfb5d92558",
+      "venue": "新贵场",
+      "round": 4,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "stat_rank_total_cells__rank_A",
+      "observed_next_bids": [
+        4400
+      ],
+      "observed_leading_bids": [
+        2200
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-074321-517bab0225f449cc84f629dfb5d92558\\0250.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-152433-66b3e3df32ff4abe84ff8ac3e684c9b6",
+      "match_id": "66b3e3df32ff4abe84ff8ac3e684c9b6",
+      "venue": "新贵场",
+      "round": 3,
+      "phase": "CLUE_AUCTION",
+      "slot": 1,
+      "variant_id": "stat_all_highest_quality__default",
+      "observed_next_bids": [
+        2800
+      ],
+      "observed_leading_bids": [
+        1400
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-152433-66b3e3df32ff4abe84ff8ac3e684c9b6\\0122.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-152433-66b3e3df32ff4abe84ff8ac3e684c9b6",
+      "match_id": "66b3e3df32ff4abe84ff8ac3e684c9b6",
+      "venue": "新贵场",
+      "round": 4,
+      "phase": "CLUE_AUCTION",
+      "slot": 2,
+      "variant_id": "reveal_random_items_outline_quality_category__count_3",
+      "observed_next_bids": [
+        5200
+      ],
+      "observed_leading_bids": [
+        2600
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-152433-66b3e3df32ff4abe84ff8ac3e684c9b6\\0162.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "auction_opening_price_unverified",
+      "match_dir": "20261206-154423-c98a7d78e9f64e94a6b7b6a3c469c026",
+      "match_id": "c98a7d78e9f64e94a6b7b6a3c469c026",
+      "venue": "富豪场",
+      "round": 1,
+      "phase": "CLUE_AUCTION",
+      "slot": 3,
+      "variant_id": "reveal_category_outline__cat_collectible",
+      "observed_next_bids": [
+        10000
+      ],
+      "observed_leading_bids": [
+        5000
+      ],
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-154423-c98a7d78e9f64e94a6b7b6a3c469c026\\0034.webp"
+    },
+    {
+      "category": "price_uncertain",
+      "reason": "purchase_price_missing",
+      "match_dir": "20261206-160034-c7eda03c3b93481cbbef6338046c0db0",
+      "match_id": "c7eda03c3b93481cbbef6338046c0db0",
+      "venue": "未知",
+      "round": 1,
+      "phase": "CLUE_PURCHASE",
+      "slot": 2,
+      "variant_id": "reveal_highest_quality_item_full_info__count_1",
+      "sample_image": "F:\\ZenlessZoneZero-OneDragon\\plugin_data\\auction_advisor\\matches\\20261206-160034-c7eda03c3b93481cbbef6338046c0db0\\0000.webp"
+    }
+  ]
+}

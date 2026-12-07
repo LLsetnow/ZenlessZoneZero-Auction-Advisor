@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="404" viewBox="0 0 1200 404" role="img" aria-labelledby="title subtitle">
+<title id="title">主页场次选择</title><desc id="subtitle">已解锁的场次可切换后匹配。未解锁的场次显示条件，点确认后返回主页。</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#245e99"/></marker>
+  <marker id="dash" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#845109"/></marker>
+</defs>
+<style>
+  text {font-family:"Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#18304a}
+  .title {font-size:30px;font-weight:700}
+  .sub {font-size:15px;fill:#486279}
+  .small {font-size:14px;fill:#486279}
+  .label {font-size:21px;font-weight:700}
+  .tag {font-size:13px;font-weight:700;fill:#245e99}
+  .tag.green {fill:#155b4c}
+  .tag.gold {fill:#845109}
+  .card {fill:#ffffff;stroke:#a9bdd0;stroke-width:1.3}
+  .card.green {fill:#f0f8f5;stroke:#97bfb2}
+  .card.gold {fill:#fff8ea;stroke:#d7bc83}
+  .arrow,.plain,.dash {fill:none;stroke:#245e99;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .arrow {marker-end:url(#arrow)}
+  .dash {stroke:#845109;stroke-dasharray:6 5;marker-end:url(#dash)}
+  .note {fill:#edf3f9;stroke:#d6e2ef;stroke-width:1}
+</style>
+<rect width="1200" height="404" fill="#f7fafc"/>
+<text x="45" y="54" class="title">主页如何切换场次</text>
+<text x="45" y="80" class="sub">看高亮卡片确认选中场次，再用右下角入场费复核。出现弹窗时先处理弹窗。</text>
+
+<path class="arrow" d="M305 229 H338 V153 H379"/>
+<path class="dash" d="M305 229 H338 V306 H379"/>
+<path class="arrow" d="M685 153 H799"/>
+<path class="dash" d="M685 306 H799"/>
+<path class="dash" d="M956 354 V375 H175 V280"/>
+<text x="566" y="397" text-anchor="middle" class="small">弹窗消失后重新读取主页，继续使用玩家确认的场次</text>
+
+<g>
+  <rect x="45" y="179" width="260" height="98" rx="12" class="card blue"/>
+  <text x="62" y="202" class="tag blue">玩家操作</text>
+  <text x="62" y="230" class="label">点击目标场次卡</text>
+  <text x="62" y="254" class="small">大众场、新贵场或富豪场</text>
+</g>
+<g>
+  <rect x="385" y="104" width="300" height="98" rx="12" class="card blue"/>
+  <text x="402" y="127" class="tag blue">已解锁</text>
+  <text x="402" y="155" class="label">留在主页，更新选中场次</text>
+  <text x="402" y="179" class="small">用右下入场费复核高亮卡片</text>
+</g>
+<g>
+  <rect x="805" y="104" width="300" height="98" rx="12" class="card green"/>
+  <text x="822" y="127" class="tag green">场次已确认</text>
+  <text x="822" y="155" class="label">玩家点击「匹配」</text>
+  <text x="822" y="179" class="small">等待排队反馈或「匹配成功」</text>
+</g>
+<g>
+  <rect x="385" y="257" width="300" height="98" rx="12" class="card gold"/>
+  <text x="402" y="280" class="tag gold">未解锁</text>
+  <text x="402" y="308" class="label">弹出「未满足解锁条件」</text>
+  <text x="402" y="332" class="small">保留原场次，展示所需条件</text>
+</g>
+<g>
+  <rect x="805" y="257" width="300" height="98" rx="12" class="card gold"/>
+  <text x="822" y="280" class="tag gold">关闭弹窗</text>
+  <text x="822" y="308" class="label">玩家点击「确认」</text>
+  <text x="822" y="332" class="small">返回主页后重新核对高亮场次</text>
+</g>
+</svg>
