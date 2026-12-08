@@ -14,7 +14,7 @@ def main() -> None:
     version = meta['version']
     dist_dir = root / 'dist'
     dist_dir.mkdir(exist_ok=True)
-    zip_path = dist_dir / f'auction_advisor-{version}.zip'
+    zip_path = dist_dir / 'auction_advisor.zip'
 
     files = sorted(
         p for p in src.rglob('*')

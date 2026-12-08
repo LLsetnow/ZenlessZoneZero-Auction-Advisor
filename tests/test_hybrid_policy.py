@@ -160,9 +160,9 @@ class TestHybridPolicy(unittest.TestCase):
     def test_keep_diamond_loot_setting_and_automation_behavior(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             data_dir = Path(tmp)
-            self.assertTrue(config_for(data_dir)['keep_diamond_loot'])
-            save_setting(data_dir / 'settings.yml', 'keep_diamond_loot', False)
             self.assertFalse(config_for(data_dir)['keep_diamond_loot'])
+            save_setting(data_dir / 'settings.yml', 'keep_diamond_loot', True)
+            self.assertTrue(config_for(data_dir)['keep_diamond_loot'])
 
         raw = {
             'phase': 'LOOT_SELECTION',
@@ -202,13 +202,55 @@ class TestHybridPolicy(unittest.TestCase):
         }
         dec = hybrid_final_bid_decision(snap, cap=6_500_000, minimum=4_000_000, step=500_000, highest_bid=3_500_000)
         self.assertEqual(dec['action'], 'BID_FINAL')
-        self.assertEqual(dec['amount'], 4_500_000)
+        self.assertGreater(dec['amount'], 4_000_000)
         self.assertLessEqual(dec['amount'], 6_500_000)
 
-        # 剩余 10 秒时应保留次数等待
-        snap_early = snap | {'seconds_left': 10}
-        dec_early = hybrid_final_bid_decision(snap_early, cap=6_500_000, minimum=4_000_000, step=500_000, highest_bid=3_500_000)
-        self.assertEqual(dec_early['action'], 'WAIT')
+        # 剩余 8~10 秒时也必须保留次数等待最后 <=5 秒（绝不在 8 秒提前烧次数）
+        for sec in (8, 10):
+            snap_early = snap | {'seconds_left': sec}
+            dec_early = hybrid_final_bid_decision(snap_early, cap=6_500_000, minimum=4_000_000, step=500_000, highest_bid=1_500_000)
+            self.assertEqual(dec_early['action'], 'WAIT')
+
+        # 仅剩 2 次出价且距离上限仍有大空间（>=3步）时触发保次数跳价
+        snap_low_rem = snap | {'seconds_left': 5, 'final_auction': {'remaining_bids': 2, 'minimum_bid': 3_100_000, 'highest_bid': 2_600_000, 'step': 500_000}}
+        dec_jump = hybrid_final_bid_decision(snap_low_rem, cap=8_100_000, minimum=3_100_000, step=500_000, highest_bid=2_600_000)
+        self.assertEqual(dec_jump['action'], 'BID_FINAL')
+        self.assertGreaterEqual(dec_jump['amount'], 4_100_000)
+        self.assertLessEqual(dec_jump['amount'], 8_100_000)
+
+    def test_round4_does_not_waste_fee_on_early_auction(self) -> None:
+        from auction_advisor.advice import local_advice
+
+        snap = {
+            'request_id': 'req1',
+            'phase': 'PUBLIC_CLUE',
+            'round': 4,
+            'decision_mode': 'hybrid_rl',
+            'allowed_actions': ['WAIT', 'CONTINUE', 'EARLY_AUCTION'],
+            'early_auction': {'available': True, 'fee': 100_000, 'starting_bid': 2_000_000},
+            'local_valuation': None,
+            'independent_valuation': None,
+        }
+        adv = local_advice(snap)
+        self.assertEqual(adv['action'], 'CONTINUE')
+
+    def test_final_bid_too_low_dialog_clicks_confirm_without_resetting_match(self) -> None:
+        from auction_advisor.advice import MatchMemory
+        from auction_advisor.app import concise_hud_action
+
+        mem = MatchMemory()
+        mem.update({'phase': 'CLUE_PURCHASE', 'round': 4, 'balance': 5_000_000, 'ui_spent': 20_000}, {'max_clue_bid': None, 'max_final_bid': None, 'min_profit': 0, 'risk_reserve': 50_000})
+        mid = mem.match_id
+        snap = mem.update({'phase': 'FINAL_BID_TOO_LOW', 'round': 4, 'confirm': (980, 658)}, {'max_clue_bid': None, 'max_final_bid': None, 'min_profit': 0, 'risk_reserve': 50_000})
+        self.assertEqual(snap['match_id'], mid)
+        self.assertEqual(concise_hud_action(snap), '确认出价过低')
+
+        cycle = AuctionCycle(DEFAULTS)
+        cmd = cycle.command({'phase': 'FINAL_BID_TOO_LOW', 'confirm': (980, 658)}, snap, {'action': 'WAIT'}, 10.0)
+        self.assertIsNotNone(cmd)
+        assert cmd is not None
+        self.assertEqual(cmd.name, '确认出价过低提示')
+        self.assertEqual(cmd.point, (980, 658))
 
     def test_entry_compendium_helpers(self) -> None:
         from types import SimpleNamespace

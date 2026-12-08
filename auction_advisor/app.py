@@ -130,6 +130,8 @@ def concise_hud_action(
         return f'{r_prefix}拍线索' if act == 'BID_CLUE' else f'{r_prefix}跳过竞拍' if act == 'PASS' else f'{r_prefix}线索竞拍'
     if phase in {'EARLY_TRANSITION', 'EARLY_STAGE'}:
         return '进入抢拍'
+    if phase == 'FINAL_BID_TOO_LOW':
+        return '确认出价过低'
     if phase == 'FINAL_AUCTION':
         final = snapshot.get('final_auction') or {}
         if final.get('is_leading'):
@@ -395,7 +397,7 @@ class AuctionAdvisorApp(ZApplication):
     def update_valuation_overlay(self, snapshot: dict[str, Any]) -> None:
         phase = snapshot['phase']
         if phase not in LIVE_PHASES:
-            if phase in {'UNCERTAIN', 'ROUND_TRANSITION', 'EARLY_TRANSITION', 'EARLY_STAGE'} or self.overlay_match_id is None:
+            if phase in {'UNCERTAIN', 'ROUND_TRANSITION', 'EARLY_TRANSITION', 'EARLY_STAGE', 'FINAL_BID_TOO_LOW'} or self.overlay_match_id is None:
                 return
             self.overlay_match_id = None
             self.overlay_estimate = None

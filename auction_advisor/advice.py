@@ -25,6 +25,7 @@ GUIDANCE = {
     'MATCHING': '等待匹配成功。', 'MATCH_READY': '核对场次，点击准备。',
     'WAITING_FOR_START': '等待全员准备进入第 1 回合。',
     'EARLY_STAGE': '抢拍阶段，等待最终拍卖。',
+    'FINAL_BID_TOO_LOW': '出价过低，点击确定后按最新价格重新出价。',
     'UNCERTAIN': '等待可识别的拍卖大亨画面。',
     'LOOT_SELECTION': '检查带出栏，选择左上角有白色钻石的藏品。',
     'LOOT_CONFIRM': '点击确认收下转化硬币。',
@@ -746,9 +747,6 @@ def local_advice(snapshot: dict[str, Any]) -> dict[str, Any]:
             reason = '｜'.join(parts)
             return result(snapshot, 'BID_CLUE', reason[:70], slot=card['slot'], value=card['next_bid'],
                           cap=min(snapshot['balance'], card['clue_cap']))
-    if 'EARLY_AUCTION' in allowed and snapshot.get('round', 0) == 4:
-        early = snapshot['early_auction']
-        return result(snapshot, 'EARLY_AUCTION', '第4回合已有估值支撑，按画面费用提前进入决拍。', value=early['fee'])
     if 'CONTINUE' in allowed:
         if phase == 'PUBLIC_CLUE':
             return result(snapshot, 'CONTINUE', '读取已有线索后继续。')

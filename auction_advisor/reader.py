@@ -236,6 +236,9 @@ class ScreenReader:
         early_dialog = self._read_early_confirm(frame)
         if early_dialog:
             return early_dialog
+        bid_too_low = self._read_final_bid_too_low(frame)
+        if bid_too_low:
+            return bid_too_low | {'round': observation.get('round')}
         if detail_close_visible(frame) and '可能为以下藏品' in line(frame, DETAIL_TITLE).replace(' ', ''):
             observation.update(
                 panel='ITEM_DETAILS',
@@ -350,6 +353,16 @@ class ScreenReader:
 
     def read_early_confirm(self, rgb: MatLike) -> dict[str, Any] | None:
         return self._read_early_confirm(normalized_frame(rgb))
+
+    def _read_final_bid_too_low(self, frame: MatLike) -> dict[str, Any] | None:
+        msg = re.sub(r'\s+', '', self.line(frame, (700, 510, 1220, 585))).replace('，', ',')
+        if '出价过低' not in msg and '重新出价' not in msg:
+            return None
+        buttons = self.controls(frame, (780, 610, 1160, 710), ('确定', '确认'))
+        return {
+            'phase': 'FINAL_BID_TOO_LOW',
+            'confirm': buttons.get('确定') or buttons.get('确认') or (960, 660),
+        }
 
     def can_inspect_item(self, rgb: MatLike, phase: str, round_id: int,
                          target: tuple[int, int, int, int, str]) -> bool:

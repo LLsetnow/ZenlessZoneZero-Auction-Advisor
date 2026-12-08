@@ -271,6 +271,8 @@ class AuctionCycle:
             return click('准备', (1116, 824))
         if phase in {'ROUND_TRANSITION', 'EARLY_TRANSITION'}:
             return click('通过抢拍提示' if phase == 'EARLY_TRANSITION' else '通过回合提示', (960, 527))
+        if phase == 'FINAL_BID_TOO_LOW':
+            return click('确认出价过低提示', raw.get('confirm') or (960, 660))
         if phase == 'SETTLEMENT':
             return click('结算下一步', (962, 913)) if raw.get('next') else None
         if phase == 'LOOT_SELECTION':

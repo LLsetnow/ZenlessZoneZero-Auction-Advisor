@@ -48,6 +48,7 @@ def _extract_features(snapshot: dict[str, Any], scale: float) -> tuple[list[floa
     board = snapshot.get('board') or {}
     vis_cells = len(board.get('visible_cells') or [])
     reveal = min(1.0, vis_cells / 120.0) if vis_cells else 0.0
+    unrevealed = max(0.0, 1.0 - reveal)
     early = 1.0 if snapshot.get('early_final') else 0.0
 
     features = [
@@ -58,7 +59,7 @@ def _extract_features(snapshot: dict[str, Any], scale: float) -> tuple[list[floa
         ref_high / scale,
         max(0, eff_ind_avg - eff_ind_low) / scale,
         max(0, ref_high - ref_low) / scale,
-        (eff_ind_avg / scale) * reveal,
+        (eff_ind_avg / scale) * unrevealed,
         (eff_ind_avg / scale) * early,
     ]
     strict_floor = ind_low if ind_low is not None else 0
@@ -281,14 +282,14 @@ def hybrid_final_bid_decision(
         if isinstance(entry, dict) and isinstance(entry.get('final_rl'), dict):
             cfg = entry['final_rl']
 
-    start_bid_sec = int(cfg.get('start_bid_sec', 5))
+    start_bid_sec = min(5, max(2, int(cfg.get('start_bid_sec', 5))))
     bait_enabled = bool(cfg.get('bait_enabled', False))
     bait_max_ratio = min(0.88, max(0.30, float(cfg.get('bait_max_ratio', 0.78))))
     bait_min_rem = int(cfg.get('bait_min_remaining_bids', 4))
     bait_agg_ratio = float(cfg.get('bait_aggression_ratio', 0.70))
-    snipe_sec = int(cfg.get('snipe_sec', 2))
-    snipe_margin_ratio = float(cfg.get('snipe_margin_ratio', 0.25))
-    snipe_jump_steps = int(cfg.get('snipe_jump_steps', 1))
+    snipe_sec = min(5, max(1, int(cfg.get('snipe_sec', 4))))
+    snipe_margin_ratio = float(cfg.get('snipe_margin_ratio', 0.28))
+    snipe_jump_steps = int(cfg.get('snipe_jump_steps', 2))
     late_guard_ratio = min(1.0, max(0.85, float(cfg.get('late_guard_ratio', 0.97))))
 
     if remaining_bids <= 0 or cap < minimum:
@@ -338,7 +339,19 @@ def hybrid_final_bid_decision(
             }
         max_legal = minimum + ((eff_cap - minimum) // eff_step) * eff_step
 
-    # 3. 终盘跳价/封顶窗口
+    # 3. 次数保护：仅剩 <=2 次出价且距离上限仍有 >=3 步空间时主动跳价，避免耗尽配额被低价抢走
+    if remaining_bids <= 2 and (eff_cap - minimum) >= 3 * eff_step:
+        jump = max(2, snipe_jump_steps)
+        jumped = min(max_legal, minimum + jump * eff_step)
+        return {
+            'action': 'BID_FINAL',
+            'amount': jumped,
+            'max_amount': max_legal,
+            'tag': f'RL动态博弈·保次数跳价 +{jump} 步',
+            'start_bid_sec': start_bid_sec,
+        }
+
+    # 4. 终盘跳价/封顶窗口
     if seconds_left <= snipe_sec and snipe_jump_steps > 0 and eff_cap > 0:
         margin = (eff_cap - minimum) / eff_cap
         if margin >= snipe_margin_ratio:
