@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 import logging
-from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 from time import monotonic, strftime
 from typing import TYPE_CHECKING, Any
@@ -18,11 +17,10 @@ from one_dragon.utils.log_utils import log
 from zzz_od.application.zzz_application import ZApplication
 
 from . import const
-from .advice import CATALOG_BID_BASIS, CLUE_FLOOR_BASIS, LIVE_PHASES, SPENDING, MatchMemory, final_bid_cap, local_advice
+from .advice import CATALOG_BID_BASIS, CLUE_FLOOR_BASIS, LIVE_PHASES, MatchMemory, final_bid_cap, local_advice
 from .automation import AuctionCycle, Command
 from .clue_results import EN_TEXT as CLUE_RESULT_EN_TEXT
 from .clue_results import ClueResultTracker
-from .deepseek import ModelError, checked_advice, load_key, request_advice
 from .entry import EnterAuctionEvent
 from .hybrid_policy import hybrid_assessment
 from .item_artwork import ItemArtworkIndex
@@ -30,6 +28,7 @@ from .item_details import resolve_item
 from .journal import MatchJournal
 from .reader import ScreenReader
 from .settings import config_for
+from .ui_text import ui
 from .valuation_overlay import OverlayEstimate, ValuationOverlay
 
 if TYPE_CHECKING:
@@ -54,12 +53,8 @@ def format_duration(seconds: float) -> str:
     return f'{hours:02d}:{minutes:02d}:{seconds_left:02d}'
 
 
-def snapshot_signature(snapshot: dict[str, Any], *, for_model: bool = False) -> str:
+def snapshot_signature(snapshot: dict[str, Any]) -> str:
     relevant = {key: value for key, value in snapshot.items() if key not in ('request_id', 'seconds_left')}
-    if for_model and 'final_auction' in relevant:
-        controls = {'pending_bid', 'submit_label', 'minimum_button', 'confirm_button', 'small_raise_button',
-                    'large_raise_button', 'lower_button'}
-        relevant['final_auction'] = {key: value for key, value in relevant['final_auction'].items() if key not in controls}
     return json.dumps(relevant, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
 
 
@@ -102,7 +97,7 @@ def concise_hud_action(
         if command.final_bid is not None:
             bid_val = getattr(command.final_bid, 'value', None)
             return f'终拍出价 {bid_val // 10_000}w' if isinstance(bid_val, int) and bid_val >= 10_000 else '终拍出价'
-        return command.name[:12]
+        return ui(command.name[:12])
     phase = snapshot.get('phase') or 'UNCERTAIN'
     rnd = snapshot.get('round')
     r_prefix = f'R{rnd} ' if isinstance(rnd, int) and 1 <= rnd <= 4 else ''
@@ -161,26 +156,14 @@ class AuctionAdvisorApp(ZApplication):
         self.data_dir: Path = data_dir
         self.memory: MatchMemory = MatchMemory()
         self.reader: ScreenReader | None = None
-        self.pool: ThreadPoolExecutor | None = None
-        self.future: Future[dict[str, Any]] | None = None
         self.active_signature: str | None = None
-        self.model_signature: str | None = None
-        self.sent_id: str | None = None
-        self.sent_signature: str | None = None
-        self.last_query_at: float = 0
-        self.generation: int = 0
-        self.sent_generation: int = -1
         self.status_text: str = ''
         self.hud_action_text: str = ''
         self.waiting_for_game: bool = False
         self.status_signature: tuple[str, str] | None = None
-        self.key: str | None = None
-        self.system_prompt: str = ''
         self.settings: dict[str, Any] = {}
         self.cycle: AuctionCycle | None = None
         self.journal = MatchJournal(self.data_dir / 'matches')
-        self.model_advice: dict[str, Any] | None = None
-        self.query_started = 0.0
         self.stage_since = 0.0
         self.stage_key: tuple[Any, ...] | None = None
         self.opening_bids: dict[int, int] = {}
@@ -218,14 +201,10 @@ class AuctionAdvisorApp(ZApplication):
         self.run_started = monotonic()
         self.memory = MatchMemory()
         self.clue_results = ClueResultTracker()
-        self.active_signature = self.model_signature = self.status_signature = self.sent_signature = self.sent_id = None
-        self.last_query_at = 0
-        self.generation = 0
-        self.sent_generation = -1
+        self.active_signature = self.status_signature = None
         self.status_text = ''
         self.hud_action_text = ''
         self.waiting_for_game = False
-        self.model_advice = None
         self.early_notice = None
         self.logged_clue_match_id = None
         self.logged_clue_ids.clear()
@@ -239,13 +218,10 @@ class AuctionAdvisorApp(ZApplication):
         self.stage_key = None
         try:
             self.settings = config_for(self.data_dir)
-            self.system_prompt = (ASSETS / 'system-prompt.md').read_text(encoding='utf-8')
         except (ValueError, OSError, yaml.YAMLError):
-            return self.round_fail('拍卖大亨助手配置或提示词无法读取')
-        self.key = load_key() if self.settings['deepseek_enabled'] else None
-        if self.key:
-            self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='auction_advice')
-        self.reader = ScreenReader(self.ctx.ocr, ASSETS / 'glyphs')
+            return self.round_fail('拍卖大亨助手配置无法读取')
+        self.reader = ScreenReader(self.ctx.ocr, ASSETS / 'glyphs',
+                                   read_match_characters=bool(self.settings['match_reject_rules']))
         self.artwork_index = ItemArtworkIndex(self.data_dir / 'item-artwork')
         self.cycle = AuctionCycle(self.settings) if self.settings['automatic'] else None
         self.opening_bids = dict(self.settings['opening_bids'])
@@ -256,14 +232,8 @@ class AuctionAdvisorApp(ZApplication):
             auction_log('正在观察，建议显示在悬浮日志和应用运行日志。')
         if self.settings['decision_mode'] == 'lie_flat':
             auction_log('决策模式为躺平，按场次设置匹配，跳过买卡、抢拍及所有出价。')
-        elif self.settings['decision_mode'] == 'hybrid_rl':
-            auction_log('决策模式为混合模型（全链路 RL）。')
-        elif not self.settings['deepseek_enabled']:
-            auction_log('决策模式为纯算法。')
-        elif self.key:
-            auction_log('决策模式为 DeepSeek 参与。')
         else:
-            auction_log('未读取到 DeepSeek API Key，本次使用纯算法。')
+            auction_log('决策模式为混合模型（全链路 RL）。')
         return self.round_success()
 
     @node_from(from_name='初始化拍卖助手')
@@ -325,9 +295,9 @@ class AuctionAdvisorApp(ZApplication):
             if self.cycle and self.cycle.early_disabled_match == self.memory.match_id:
                 early['available'] = False
         safe_limits = self.settings['limits']
-        snapshot = self.memory.update(raw, safe_limits, self.settings['valuation_ratio'],
+        snapshot = self.memory.update(raw, safe_limits, 65.0,
                                       decision_mode=self.settings['decision_mode'],
-                                      valuation_source=self.settings['valuation_source'],
+                                      valuation_source='hybrid',
                                       final_bid_strategy=self.settings['final_bid_strategy'])
         self.update_valuation_overlay(snapshot)
         reference = snapshot.get('ui_reference') or {}
@@ -338,18 +308,14 @@ class AuctionAdvisorApp(ZApplication):
         signature = snapshot_signature(snapshot)
         changed = signature != self.active_signature
         self.active_signature = signature
-        model_signature = snapshot_signature(snapshot, for_model=True)
-        if model_signature != self.model_signature:
-            self.generation += 1
-            self.model_signature = model_signature
-            self.model_advice = None
-        base = local_advice(snapshot)
-        self.poll_model(snapshot, start)
-        choice = self.model_advice or base
+        choice = local_advice(snapshot)
         self.hud_action_text = concise_hud_action(snapshot, choice)
-        source = 'DeepSeek' if self.model_advice else '本地'
-        if self.settings['decision_mode'] == 'lie_flat':
-            source = '躺平'
+        if snapshot['phase'] == 'MATCH_READY' and self.cycle and self.cycle.match_reject_rules:
+            self.hud_action_text = ui('等待识别匹配角色')
+            choice['reason'] = ui('等待识别匹配角色')
+        elif snapshot['phase'] == 'LOOT_SELECTION':
+            choice['reason'] = ui('按设置选择要带出的物品。')
+        source = '躺平' if self.settings['decision_mode'] == 'lie_flat' else '混合模型'
         now = monotonic()
         bid_progress = (
             (raw.get('final_auction') or {}).get('highest_bid') if raw['phase'] == 'FINAL_AUCTION'
@@ -573,9 +539,6 @@ class AuctionAdvisorApp(ZApplication):
         cycle = self.cycle
         if cycle is None:
             return None
-        if self.sent_generation == self.generation and self.future is not None and not self.model_advice:
-            if now - self.query_started < 2.3 and (snapshot.get('seconds_left') or 0) >= 6:
-                return None
         before = cycle.count
         command = cycle.command(raw, snapshot, choice, now)
         if command is not None:
@@ -600,11 +563,13 @@ class AuctionAdvisorApp(ZApplication):
         if command and self.ctx.run_context.is_context_running:
             if self.journal.directory is None:
                 self.journal.observe(snapshot, frame, force=True)
-                mode = self.settings['decision_mode']
-                self.journal.write('run_settings', {'valuation_ratio': self.settings['valuation_ratio'], 'limits': self.settings['limits'],
-                                                     'valuation_source': self.settings['valuation_source'],
-                                                     'final_bid_strategy': self.settings['final_bid_strategy'],
-                                                     'decision_mode': mode if mode != 'deepseek' or self.key else 'local'})
+                self.journal.write('run_settings', {
+                    'valuation_ratio': snapshot['valuation_ratio'],
+                    'limits': self.settings['limits'],
+                    'valuation_source': snapshot['valuation_source'],
+                    'final_bid_strategy': self.settings['final_bid_strategy'],
+                    'decision_mode': self.settings['decision_mode'],
+                })
             self.send_command(command, now)
         phase = raw['phase']
         if phase == 'EARLY_CONFIRM' and now - self.stage_since > 10:
@@ -690,7 +655,7 @@ class AuctionAdvisorApp(ZApplication):
         if success:
             assert self.cycle is not None
             self.cycle.sent(command, now)
-            auction_log(f'{command.name} {command.final_bid.value:,}' if command.final_bid else command.name)
+            auction_log(f'{command.name} {command.final_bid.value:,}' if command.final_bid else ui(command.name))
 
     def game_is_foreground(self) -> bool:
         controller = self.ctx.controller
@@ -700,38 +665,10 @@ class AuctionAdvisorApp(ZApplication):
         if not self.waiting_for_game:
             self.waiting_for_game = True
             self.hud_action_text = '等待游戏窗口'
-            self.stage_key = self.active_signature = self.model_signature = self.status_signature = self.sent_signature = None
-            self.generation += 1
+            self.stage_key = self.active_signature = self.status_signature = None
             self.status_text = '切回《绝区零》后继续拍卖。'
             auction_log(self.status_text)
         return self.round_wait(wait_round_time=0.7)
-
-    def poll_model(self, snapshot: dict[str, Any], start: float) -> None:
-        if not self.key or self.pool is None:
-            return
-        if self.future and self.future.done():
-            try:
-                raw = self.future.result()
-                if self.sent_generation == self.generation and self.sent_id and (snapshot.get('seconds_left') or 0) >= 4:
-                    checked = checked_advice(raw, self.sent_id, snapshot)
-                    if checked:
-                        self.model_advice = checked
-            except ModelError as exc:
-                auction_log(f'{exc}，继续使用本地建议。', source='DeepSeek')
-                if str(exc) in {'DeepSeek HTTP 401', 'DeepSeek HTTP 402', 'DeepSeek HTTP 403'}:
-                    self.key = None
-            finally:
-                self.future = None
-        seconds = snapshot.get('seconds_left') or 0
-        if (not self.key or self.future is not None or seconds - (monotonic() - start) < 7
-                or snapshot['phase'] not in LIVE_PHASES or self.sent_signature == self.model_signature
-                or monotonic() - self.last_query_at < 3 or not SPENDING.intersection(snapshot['allowed_actions'])):
-            return
-        self.sent_generation = self.generation
-        self.sent_id, self.sent_signature = snapshot['request_id'], self.model_signature
-        self.last_query_at = monotonic()
-        self.query_started = self.last_query_at
-        self.future = self.pool.submit(request_advice, snapshot, self.key, self.system_prompt)
 
     def publish(self, advice: dict[str, Any], source: str) -> bool:
         message = display_text(advice)
@@ -747,16 +684,8 @@ class AuctionAdvisorApp(ZApplication):
     def after_operation_done(self, result: OperationResult) -> None:
         if self.valuation_overlay is not None:
             self.valuation_overlay.updated.emit(False, None, None)
-        self.stop_model()
         super().after_operation_done(result)
-
-    def stop_model(self) -> None:
-        if self.pool:
-            self.pool.shutdown(wait=False, cancel_futures=True)
-        self.pool = self.future = None
-        self.key = None
 
     def handle_resume(self) -> None:
         self.active_signature = None
-        self.model_signature = None
         self.stage_key = None

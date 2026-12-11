@@ -70,15 +70,12 @@ class TestHybridPolicy(unittest.TestCase):
         assert assessed is not None
         self.assertGreaterEqual(assessed['target_budget'], 9_303_674)
 
-    def test_settings_accepts_hybrid_valuation_source(self) -> None:
+    def test_settings_accepts_hybrid_decision_mode(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             data_dir = Path(tmp)
-            save_setting(data_dir / 'settings.yml', 'valuation_source', 'hybrid')
             save_setting(data_dir / 'settings.yml', 'decision_mode', 'hybrid_rl')
             cfg = config_for(data_dir)
-            self.assertEqual(cfg['valuation_source'], 'hybrid')
             self.assertEqual(cfg['decision_mode'], 'hybrid_rl')
-            self.assertFalse(cfg['deepseek_enabled'])
 
     def test_hybrid_rl_clue_purchase_and_auction_decisions(self) -> None:
         # 买线索阶段：高分卡允许购买，0分/低分高价卡被过滤

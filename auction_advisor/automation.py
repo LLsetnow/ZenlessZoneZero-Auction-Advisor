@@ -78,7 +78,11 @@ class AuctionCycle:
         self.limit = settings['matches']
         self.max_total_loss = settings.get('max_total_loss') or 0
         self.final_bid_strategy = settings['final_bid_strategy']
-        self.keep_diamond_loot = settings.get('keep_diamond_loot', True) is True
+        self.keep_diamond_loot = settings.get('keep_diamond_loot', False) is True
+        self.keep_keycard_loot = settings.get('keep_keycard_loot', False) is True
+        self.match_reject_rules = settings.get('match_reject_rules', [])
+        self.match_ready_since: float | None = None
+        self.rejected_match = False
         self.one_shot_submitted: set[str] = set()
         self.count = 0
         self.settled: set[str] = set()
@@ -138,6 +142,11 @@ class AuctionCycle:
         match_id = snap['match_id']
         round_id = snap['round']
         seconds = raw.get('seconds_left') or 0
+        if phase in {'LOBBY', 'MATCHING'}:
+            self.match_ready_since = None
+            if self.rejected_match:
+                self.recent = None
+                self.rejected_match = False
 
         if phase in LIVE_PHASES | {'ROUND_TRANSITION', 'EARLY_TRANSITION', 'EARLY_STAGE', 'EARLY_CONFIRM'}:
             if self.match_started is None or self.match_started[0] != match_id:
@@ -268,6 +277,22 @@ class AuctionCycle:
                     return Command(command.name, command.point, command.token, (1063, middle)) if command else None
             return None
         if phase == 'MATCH_READY':
+            if self.match_reject_rules:
+                if self.match_ready_since is None:
+                    self.match_ready_since = now
+                characters = raw.get('match_characters', [None] * 4)
+                if self.rejected_match or any(
+                    characters.count(rule['character']) >= rule['minimum'] for rule in self.match_reject_rules
+                ):
+                    self.rejected_match = True
+                    if point := raw.get('reject_match'):
+                        return click('拒绝匹配', point)
+                    return None
+                unknown = characters.count(None)
+                if unknown and now - self.match_ready_since < 1.3 and any(
+                    characters.count(rule['character']) + unknown >= rule['minimum'] for rule in self.match_reject_rules
+                ):
+                    return None
             return click('准备', (1116, 824))
         if phase in {'ROUND_TRANSITION', 'EARLY_TRANSITION'}:
             return click('通过抢拍提示' if phase == 'EARLY_TRANSITION' else '通过回合提示', (960, 527))
@@ -276,10 +301,12 @@ class AuctionCycle:
         if phase == 'SETTLEMENT':
             return click('结算下一步', (962, 913)) if raw.get('next') else None
         if phase == 'LOOT_SELECTION':
-            if self.keep_diamond_loot:
-                loot = next((item for item in raw.get('loot', []) if item['diamond'] and not item['selected']), None)
-                if loot:
-                    return click('选中钻石角标藏品', loot['point'], loot['row'], loot['col'])
+            loot = next((item for item in raw.get('loot', []) if not item['selected'] and (
+                (self.keep_diamond_loot and item.get('diamond')) or (self.keep_keycard_loot and item.get('keycard'))
+            )), None)
+            if loot:
+                name = '选中房卡' if loot.get('keycard') else '选中钻石角标藏品'
+                return click(name, loot['point'], loot['row'], loot['col'])
             return click(raw.get('confirm_label') or '带出下一步', (1115, 860)) if raw.get('next') else None
         if phase == 'LOOT_CONFIRM':
             return click('确认获得', (960, 760))

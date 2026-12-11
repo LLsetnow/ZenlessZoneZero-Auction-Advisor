@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 from decimal import Decimal
+from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -24,6 +25,7 @@ PHASES = {
 }
 VENUES = ('大众场', '新贵场', '富豪场')
 VENUE_X = (492, 961, 1424)
+MATCH_SEAT_X = (589, 837, 1085, 1333)
 CLUE_PHASES = {'CLUE_PURCHASE', 'PUBLIC_CLUE', 'CLUE_AUCTION'}
 IN_MATCH = CLUE_PHASES | {'FINAL_AUCTION', 'SETTLEMENT'}
 AUCTION_CLOCK = (925, 73, 991, 119)
@@ -183,10 +185,31 @@ def confirmed_clue_facts(text: str, source: str) -> list[dict[str, Any]]:
     return facts
 
 
+def portrait_feature(image: MatLike) -> np.ndarray:
+    values = image.astype(np.float32).ravel()
+    values -= values.mean()
+    return values / max(1.0, float(np.linalg.norm(values)))
+
+
+@lru_cache(maxsize=1)
+def portrait_templates(path: Path) -> tuple[tuple[str, ...], np.ndarray]:
+    portraits = []
+    for file in sorted(path.glob('*.png')):
+        name = file.stem.split('_', 1)[0]
+        if name not in SKILLS:
+            continue
+        image = cv2.imdecode(np.frombuffer(file.read_bytes(), dtype=np.uint8), cv2.IMREAD_COLOR)
+        if image is not None and image.shape == (31, 38, 3):
+            portraits.append((name, portrait_feature(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))))
+    names = tuple(name for name, _ in portraits)
+    return names, np.asarray([feature for _, feature in portraits])
+
+
 class ScreenReader:
-    def __init__(self, ocr: OcrMatcher, templates_path: Path) -> None:
+    def __init__(self, ocr: OcrMatcher, templates_path: Path, *, read_match_characters: bool = False) -> None:
         self.ocr = ocr
         self.templates_path = templates_path
+        self.read_match_characters = read_match_characters
 
     def line(self, frame: MatLike, rect: tuple[int, int, int, int]) -> str:
         x1, y1, x2, y2 = rect
@@ -309,6 +332,10 @@ class ScreenReader:
             if observation['phase'] == 'MATCH_READY':
                 venue = line(frame, (862, 471, 1060, 518)).replace(' ', '')
                 observation['ready_venue'] = venue if venue in VENUES else None
+                if self.read_match_characters:
+                    observation['match_characters'] = self._read_match_characters(frame)
+                    if line(frame, (786, 795, 873, 852)).replace(' ', '') == '拒绝':
+                        observation['reject_match'] = (826, 824)
         elif '拍卖大亨' in line(frame, (181, 55, 321, 104)):
             button = line(frame, (1667, 1036, 1800, 1085))
             if '匹配' in button or button.strip() == '取消':
@@ -551,11 +578,30 @@ class ScreenReader:
                 ranked = sorted(((float(cv2.matchTemplate(mask, badge, cv2.TM_CCOEFF_NORMED).max()), name)
                                  for name, badge in badges.items()), reverse=True)
                 best, name = ranked[0]
-                diamond = name == 'diamond' and best >= 0.78 and (len(ranked) == 1 or best - ranked[1][0] >= 0.1)
+                recognized = best >= 0.78 and (len(ranked) == 1 or best - ranked[1][0] >= 0.1)
                 center = frame[y + 1:y + 10, x + 77:x + 90]
                 selected = np.mean(center.max(axis=2) > 98) > 0.28
-                items.append({'row': row, 'col': col, 'diamond': diamond, 'selected': bool(selected), 'point': (x + 48, y + 47)})
+                items.append({'row': row, 'col': col, 'diamond': recognized and name == 'diamond',
+                              'keycard': recognized and name == 'keycard', 'selected': bool(selected),
+                              'point': (x + 48, y + 47)})
         return items
+
+    def _read_match_characters(self, frame: MatLike) -> list[str | None]:
+        names, features = portrait_templates(self.templates_path.parent / 'match-portraits')
+        if not names:
+            return [None] * len(MATCH_SEAT_X)
+        characters = []
+        for x in MATCH_SEAT_X:
+            # 只读取头像中间，避开左上本人标记、右上准备标记和下方玩家昵称。
+            face = cv2.resize(frame[639:700, x - 38:x + 38], (38, 31), interpolation=cv2.INTER_AREA)
+            scores: dict[str, float] = {}
+            for name, score in zip(names, features @ portrait_feature(face)):
+                scores[name] = max(scores.get(name, -1.0), float(score))
+            ranked = sorted(scores, key=scores.__getitem__, reverse=True)
+            best = ranked[0]
+            margin = scores[best] - scores[ranked[1]] if len(ranked) > 1 else 1.0
+            characters.append(best if scores[best] >= 0.82 and margin >= 0.14 else None)
+        return characters
 
     def _read_records(self, frame: MatLike) -> list[dict[str, Any]]:
         lines = self.lines(frame, (1108, 192, 1793, 1043))

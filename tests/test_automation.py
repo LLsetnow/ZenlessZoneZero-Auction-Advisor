@@ -4,7 +4,6 @@ import unittest
 
 from auction_advisor.advice import MatchMemory, local_advice
 from auction_advisor.automation import AuctionCycle
-from auction_advisor.deepseek import checked_advice
 from auction_advisor.settings import DEFAULTS, LIMITS
 
 
@@ -18,7 +17,7 @@ def settlement(net: int) -> dict:
 
 class AutomationTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.cycle = AuctionCycle(DEFAULTS)
+        self.cycle = AuctionCycle(DEFAULTS | {'venue': 'follow'})
         self.snap = {'match_id': 'sample', 'round': 2}
 
     def step(self, phase: str, advice: dict = WAIT, now: float = 2.0, **obs: object):
@@ -31,6 +30,37 @@ class AutomationTests(unittest.TestCase):
         self.assertEqual(self.step('LOBBY', **lobby).name, '匹配')
         self.assertEqual(self.step('MATCH_READY').name, '准备')
         self.assertEqual(self.step('ROUND_TRANSITION').name, '通过回合提示')
+
+    def test_any_matching_rule_declines_and_queues_again(self) -> None:
+        self.cycle = AuctionCycle(DEFAULTS | {'venue': 'follow', 'matches': 1, 'match_reject_rules': [
+            {'character': '卡芙卡', 'minimum': 1}, {'character': '叶瞬光', 'minimum': 2},
+        ]})
+        lobby = {'venue': '新贵场', 'entry_fee': 50000, 'lobby_balance': 100000, 'character': {'name': '叶瞬光'}}
+        for time, characters in (
+            (2, ['叶瞬光', '雅', '卡芙卡', '妮可']),
+            (6, ['叶瞬光', '叶瞬光', '雅', '妮可']),
+        ):
+            with self.subTest(characters=characters):
+                obs = {'match_characters': characters, 'reject_match': (826, 824)}
+                reject = self.step('MATCH_READY', now=time, **obs)
+                self.assertEqual((reject.name, reject.point), ('拒绝匹配', (826, 824)))
+                self.cycle.sent(reject, time)
+                self.assertIsNone(self.step('MATCH_READY', match_characters=['雅'] * 4, now=time + 0.5,
+                                            reject_match=(826, 824)))
+                queue = self.step('LOBBY', now=time + 1, **lobby)
+                self.assertEqual(queue.name, '匹配')
+                self.cycle.sent(queue, time + 1)
+                self.assertIsNone(self.step('MATCHING', now=time + 2))
+        self.assertEqual(self.step('MATCH_READY', now=10, match_characters=['叶瞬光', '雅', '艾莲', '妮可']).name, '准备')
+        self.assertEqual(self.cycle.count, 0)
+        self.assertFalse(self.cycle.completed)
+
+    def test_reject_requires_verified_button_and_known_characters(self) -> None:
+        self.cycle = AuctionCycle(DEFAULTS | {'match_reject_rules': [{'character': '卡芙卡', 'minimum': 1}]})
+        self.assertIsNone(self.step('MATCH_READY', match_characters=[None, '叶瞬光', '雅', '妮可']))
+        self.assertEqual(self.step('MATCH_READY', now=4, match_characters=[None, '叶瞬光', '雅', '妮可']).name, '准备')
+        self.step('MATCHING', now=5)
+        self.assertIsNone(self.step('MATCH_READY', now=6, match_characters=['卡芙卡', '叶瞬光', '雅', '妮可']))
         self.assertEqual(self.step('EARLY_TRANSITION').name, '通过抢拍提示')
         self.assertIsNone(self.step('WAITING_FOR_START'))
 
@@ -62,8 +92,7 @@ class AutomationTests(unittest.TestCase):
         cards = [{'slot': slot, 'description': description, 'price': 3000, 'available': True}
                  for slot, description in enumerate(descriptions, 1)]
         state = MatchMemory()
-        for incomplete in (obs | {'clue_candidates': []}, obs | {'clue_candidates': cards[:1]},
-                           obs | {'clue_candidates': cards, 'remaining_purchases': None},
+        for incomplete in (obs | {'clue_candidates': []},
                            obs | {'clue_candidates': [card | {'available': False} for card in cards]}):
             with self.subTest(incomplete=incomplete):
                 snapshot = state.update(incomplete, LIMITS)
@@ -76,10 +105,6 @@ class AutomationTests(unittest.TestCase):
         buy = local_advice(snapshot)
         self.assertEqual((buy['action'], buy['clue_slot'], buy['amount']), ('BUY_CLUE', 2, 3000))
         self.assertEqual(self.cycle.command(ready, snapshot, buy, 10).name, '购买线索')
-        self.assertIsNotNone(checked_advice(buy | {'clue_slot': 1}, snapshot['request_id'], snapshot))
-        for action in ('WAIT', 'PASS', 'CONTINUE'):
-            skip = buy | {'action': action, 'amount': None, 'clue_slot': None}
-            self.assertIsNone(checked_advice(skip, snapshot['request_id'], snapshot))
         for no_purchase in (ready | {'balance': 2999}, ready | {'remaining_purchases': 0}):
             latest = state.update(no_purchase, LIMITS)
             skip = local_advice(latest)
@@ -199,11 +224,12 @@ class AutomationTests(unittest.TestCase):
         memory = MatchMemory()
         memory.update({'phase': 'CLUE_AUCTION', 'round': 2}, LIMITS)
         final = {'phase': 'FINAL_AUCTION', 'ui_reference': {'low': 1000000, 'high': 3000000}, 'final_auction': {}}
-        snapshot = memory.update(final, LIMITS, valuation_ratio=100, use_reference=True)
+        snapshot = memory.update(final, LIMITS, valuation_ratio=100, valuation_source='screen')
         self.assertTrue(snapshot['early_final'])
-        self.assertEqual(snapshot['local_valuation']['low'], 1000000)
+        self.assertEqual(snapshot['bid_valuation']['low'], 1000000)
 
     def test_loot_diamonds_and_stop_after_return(self) -> None:
+        self.cycle = AuctionCycle(DEFAULTS | {'matches': 1, 'venue': 'follow', 'keep_diamond_loot': True})
         self.assertIsNone(self.step('SETTLEMENT', next=True, settlement=settlement(500)))
         self.assertEqual(self.step('SETTLEMENT', now=3, next=True, settlement=settlement(500)).name, '结算下一步')
         slot = {'diamond': True, 'selected': False, 'row': 1, 'col': 2, 'point': (703, 530)}
@@ -212,11 +238,27 @@ class AutomationTests(unittest.TestCase):
         self.assertEqual(self.cycle.count, 1)
         self.assertIsNone(self.step('LOBBY'))
         self.assertTrue(self.cycle.completed)
-        self.cycle = AuctionCycle(DEFAULTS | {'matches': 0})
+        self.cycle = AuctionCycle(DEFAULTS | {'matches': 0, 'venue': 'follow'})
         self.step('SETTLEMENT', next=True, settlement=settlement(500))
         self.step('SETTLEMENT', now=3, next=True, settlement=settlement(500))
         self.assertEqual(self.step('LOBBY', venue='大众场', entry_fee=0, lobby_balance=50000,
                                    character={'name': '叶瞬光'}).name, '匹配')
+
+    def test_loot_options_keep_either_category_or_both(self) -> None:
+        diamond = {'diamond': True, 'selected': False, 'row': 1, 'col': 1, 'point': (570, 530)}
+        keycard = {'keycard': True, 'selected': False, 'row': 1, 'col': 2, 'point': (700, 530)}
+        cases = ((False, False, '带出下一步'), (True, False, '选中钻石角标藏品'),
+                 (False, True, '选中房卡'), (True, True, '选中钻石角标藏品'))
+        for keep_diamond, keep_keycard, expected in cases:
+            with self.subTest(diamond=keep_diamond, keycard=keep_keycard):
+                self.cycle = AuctionCycle(DEFAULTS | {
+                    'keep_diamond_loot': keep_diamond, 'keep_keycard_loot': keep_keycard,
+                })
+                self.assertEqual(self.step('LOOT_SELECTION', loot=[diamond, keycard], next=True).name, expected)
+                self.assertEqual(self.step('LOOT_SELECTION', loot=[diamond | {'selected': True}, keycard], next=True).name,
+                                 '选中房卡' if keep_keycard else '带出下一步')
+                self.assertEqual(self.step('LOOT_SELECTION', loot=[keycard | {'selected': True}], next=True).name,
+                                 '带出下一步')
 
     def test_match_timing_and_signed_net_recorded_once(self) -> None:
         self.cycle = AuctionCycle(DEFAULTS | {'matches': 3})

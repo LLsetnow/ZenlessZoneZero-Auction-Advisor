@@ -2,8 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from auction_advisor.advice import MatchMemory, local_advice, result, valuation
-from auction_advisor.deepseek import checked_advice
+from auction_advisor.advice import MatchMemory, local_advice, valuation
 from auction_advisor.reader import parse_stat
 
 
@@ -11,7 +10,7 @@ LIMITS = {'max_clue_bid': 10000, 'max_final_bid': 1500000, 'min_profit': 50000, 
 
 
 def final_view() -> dict:
-    return {'phase': 'FINAL_AUCTION', 'seconds_left': 20, 'balance': 3000000, 'ui_spent': 20000,
+    return {'phase': 'FINAL_AUCTION', 'seconds_left': 5, 'balance': 3000000, 'ui_spent': 20000,
             'final_auction': {'highest_bid': 1000000, 'own_bid': 0, 'minimum_bid': 1250000,
                               'step': 250000, 'is_leading': False, 'remaining_bids': 3}}
 
@@ -27,11 +26,6 @@ class AdviceTests(unittest.TestCase):
         self.assertEqual(advice['action'], 'BID_FINAL')
         self.assertEqual(advice['amount'], 1250000)
         self.assertEqual(advice['max_amount'], 1500000)
-        self.assertIsNotNone(checked_advice(advice, current['request_id'], current))
-        self.assertIsNone(checked_advice(advice | {'amount': 1260000}, current['request_id'], current))
-        self.assertIsNone(checked_advice(advice | {'max_amount': 3000000}, current['request_id'], current))
-        self.assertIsNone(checked_advice(advice | {'schema_version': True}, current['request_id'], current))
-        self.assertIsNone(checked_advice(advice, 'stale-request', current))
 
     def test_hidden_or_expired_price_is_never_actionable(self) -> None:
         state = MatchMemory()
@@ -88,7 +82,6 @@ class AdviceTests(unittest.TestCase):
         duplicate = state.update(phase | {'new_clues': [value]}, LIMITS)
         skip_duplicate = local_advice(duplicate)
         self.assertEqual(skip_duplicate['clue_slot'], 2)
-        self.assertIsNone(checked_advice(skip_duplicate | {'clue_slot': 3}, duplicate['request_id'], duplicate))
 
     def test_complete_rank_totals_can_fix_box_value(self) -> None:
         facts = [parse_stat(f'所有{grade}级藏品的总价值为{value:,}。', 'public')
@@ -103,27 +96,20 @@ class AdviceTests(unittest.TestCase):
         view = {'phase': 'CLUE_AUCTION', 'seconds_left': 20, 'balance': 3000000,
                 'round': 2, 'clue_candidates': [slot]}
         current = state.update(view, LIMITS)
-        recommendation = result(current, 'BID_CLUE', '补全仓格价。', slot=2, cap=4400, value=2600)
-        self.assertIsNotNone(checked_advice(recommendation, current['request_id'], current))
-        latest = state.update(view | {'clue_candidates': [slot | {'next_bid': 5200}]}, LIMITS)
-        self.assertIsNone(checked_advice(recommendation, current['request_id'], latest))
+        self.assertEqual(local_advice(current)['amount'], 2600)
+        latest = state.update(view | {'clue_candidates': [slot | {'next_bid': 5200}]}, LIMITS | {'max_clue_bid': 4400})
+        self.assertNotIn('BID_CLUE', latest['allowed_actions'])
         self.assertNotIn('BID_CLUE', state.update(view | {'leading_clue': 1}, LIMITS)['allowed_actions'])
 
-    def test_final_cap_uses_configured_percentage_of_valuation_floor(self) -> None:
+    def test_historical_reference_uses_position_within_valuation_range(self) -> None:
         state = MatchMemory()
         state.update({'phase': 'LOBBY', 'entry_fee': 0}, LIMITS)
-        clues = [parse_stat('所有藏品的总价值为3,000,000。', 'personal')]
-        view = final_view() | {'ui_spent': 100000, 'balance': 3000000, 'new_clues': clues}
-        full = state.update(view, LIMITS, valuation_ratio=100)
-        half = state.update(view, LIMITS, valuation_ratio=50)
-        # 3,000,000 × 比例 − 100,000 已投入 − 100,000 利润与风险预留。
-        self.assertEqual(local_advice(full)['max_amount'], 1500000)
-        self.assertEqual(local_advice(half)['max_amount'], 1250000)
         uncapped_limits = LIMITS | {'max_final_bid': None}
-        high_ratio_state = MatchMemory()
-        high_ratio_state.update({'phase': 'LOBBY', 'entry_fee': 0}, uncapped_limits)
-        above_floor = high_ratio_state.update(view | {'balance': 5000000}, uncapped_limits, valuation_ratio=150)
-        self.assertEqual(local_advice(above_floor)['max_amount'], 4250000)
+        view = final_view() | {'ui_spent': 100000, 'ui_reference': {'low': 2_000_000, 'high': 3_000_000}}
+        for ratio, cap in ((100, 2_750_000), (50, 2_250_000), (150, 2_750_000)):
+            with self.subTest(ratio=ratio):
+                snapshot = state.update(view, uncapped_limits, valuation_ratio=ratio, valuation_source='screen')
+                self.assertEqual(local_advice(snapshot)['max_amount'], cap)
 
     def test_cost_facts_are_reset_between_matches(self) -> None:
         state = MatchMemory()
